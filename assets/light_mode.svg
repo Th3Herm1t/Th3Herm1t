@@ -7,38 +7,38 @@
     .cursor { animation: blink 1.1s steps(1) infinite; }
   </style>
   <rect width="985" height="524" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-  <text x="20" y="34.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@@@@@@@@@@@@88888888888888888888888888</text>
-  <text x="20" y="49.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@@@@@@@@@888888888888000G0888888888888</text>
-  <text x="20" y="64.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@@@@@@88888@@@@88008@8880GCCG888888888</text>
-  <text x="20" y="79.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@@@@@000@@@@@@@@@@800888880GLfG8888888</text>
-  <text x="20" y="94.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@@@@00@@@@@@@@@@88@@808888880Ctf000888</text>
-  <text x="20" y="109.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@8@@@@@@@8@0C0CCLfftti;,;0@80@8888880fiC0088</text>
-  <text x="20" y="124.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@88@@@@@@80G. .           ;880888888800f:L000</text>
-  <text x="20" y="139.0" class="ascii" fill="#24292f" xml:space="preserve">@@@88@@@@@@@80i              .fG08888888800L,L00</text>
-  <text x="20" y="154.0" class="ascii" fill="#24292f" xml:space="preserve">@@88@@@@@@@@@C,               iLG@8888888000t,CG</text>
-  <text x="20" y="169.0" class="ascii" fill="#24292f" xml:space="preserve">@88@@@@@@@@@@G         .,:;::,.1C0888888880GG:;G</text>
-  <text x="20" y="184.0" class="ascii" fill="#24292f" xml:space="preserve">@08@@@@@@@@@8Gi;1tt11ttitt1ttf ,:;8@88888800Gf.L</text>
-  <text x="20" y="199.0" class="ascii" fill="#24292f" xml:space="preserve">80@@@@@@@@@@G;f,;;i;t:i;,,,::: ,.;8@88888800GC,;</text>
-  <text x="20" y="214.0" class="ascii" fill="#24292f" xml:space="preserve">08@@@@@@@@@@@;,..  ,:  :,...,  ,,f@888888800GC;,</text>
-  <text x="20" y="229.0" class="ascii" fill="#24292f" xml:space="preserve">08@@@@@@@@@@@G......    .      .,8@888888800GC1 </text>
-  <text x="20" y="244.0" class="ascii" fill="#24292f" xml:space="preserve">G88@@@@@@@@@@@1     ,,::.      10@8@88888800GC1 </text>
-  <text x="20" y="259.0" class="ascii" fill="#24292f" xml:space="preserve">G088@@@@@@@@@@@:  .:,:,,::.  .;0@8@888888800GCi </text>
-  <text x="20" y="274.0" class="ascii" fill="#24292f" xml:space="preserve">G088@@@@@@@@@@@G.  ...:,    ,tiG@@@@88888800GC:.</text>
-  <text x="20" y="289.0" class="ascii" fill="#24292f" xml:space="preserve">0G88@@@@@@@@@@@@G:.   ;   ,it1 G@8@@8@888800Cf ;</text>
-  <text x="20" y="304.0" class="ascii" fill="#24292f" xml:space="preserve">8C088@@@@@@@@@@@@tit;:;;1fGf:  C@@88@888880GCi f</text>
-  <text x="20" y="319.0" class="ascii" fill="#24292f" xml:space="preserve">@0C888@@@88@@@@8@L ;tLCCCt:    1@@@0@@@@80GGf iG</text>
-  <text x="20" y="334.0" class="ascii" fill="#24292f" xml:space="preserve">@8GG888@88@@@@8@@L             ,G@@88@8@@@Gf.,CG</text>
-  <text x="20" y="349.0" class="ascii" fill="#24292f" xml:space="preserve">@@8GG8800@@@@@@@@;             .0@@@@@@@@@8t:C00</text>
-  <text x="20" y="364.0" class="ascii" fill="#24292f" xml:space="preserve">@@@8CCG08@@@@@@@@1            .C@@@@@@@@@@88GG08</text>
-  <text x="20" y="379.0" class="ascii" fill="#24292f" xml:space="preserve">@@8880@@8@@@@@@@@@f.        .18@@@@@@@@@@@@@@800</text>
-  <text x="20" y="394.0" class="ascii" fill="#24292f" xml:space="preserve">08@@@8@@@@@@@@@@@@@8L1;:;itC8@@@@@@@@@@@@@@@@@@8</text>
-  <text x="20" y="409.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</text>
-  <text x="20" y="424.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@0@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</text>
-  <text x="20" y="439.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@88@@@@@@@@@@@@@@@@@@@@@@@@G@@@@@@@@@@@</text>
-  <text x="20" y="454.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@0@@@@@@@@@@@@@@@@@@@@@@@08@@@@@@@@@@@</text>
-  <text x="20" y="469.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@0@@@@@@@@@@@@@@@@@@@@@@08@@@@@@@@@@@@</text>
-  <text x="20" y="484.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@80@@@@@@@@@@@@@@@@@@@@80@@@@@@@@@@@@@</text>
-  <text x="20" y="499.0" class="ascii" fill="#24292f" xml:space="preserve">@@@@@@@@@@@@0@@@@@@@@@@@@@@@@@@@@0@@@@@@@@@@@@@@</text>
+  <text x="20" y="34.0" class="ascii" fill="#24292f" xml:space="preserve">                                                </text>
+  <text x="20" y="49.0" class="ascii" fill="#24292f" xml:space="preserve">                                 ,:,,           </text>
+  <text x="20" y="64.0" class="ascii" fill="#24292f" xml:space="preserve">                                   :;;;,        </text>
+  <text x="20" y="79.0" class="ascii" fill="#24292f" xml:space="preserve">               ,,             ,      ,;1i,      </text>
+  <text x="20" y="94.0" class="ascii" fill="#24292f" xml:space="preserve">              ,                        ,it1,    </text>
+  <text x="20" y="109.0" class="ascii" fill="#24292f" xml:space="preserve">               ;:,;;i11ttLCGG:           :tL:   </text>
+  <text x="20" y="124.0" class="ascii" fill="#24292f" xml:space="preserve">              f@@8@@@@@@@@@@@0,            1Gi,,</text>
+  <text x="20" y="139.0" class="ascii" fill="#24292f" xml:space="preserve">             ;@@@@@@@@@@@@@@@@t;,         , 10i,</text>
+  <text x="20" y="154.0" class="ascii" fill="#24292f" xml:space="preserve">            ,f@@@@@@@@@@@@@@@@Gi;          , t0;</text>
+  <text x="20" y="169.0" class="ascii" fill="#24292f" xml:space="preserve">             L@@@@@@@@@80GCCGG@L1,         ,::CG</text>
+  <text x="20" y="184.0" class="ascii" fill="#24292f" xml:space="preserve">            ,1CftttffttLttttfi08GGi         ,:18</text>
+  <text x="20" y="199.0" class="ascii" fill="#24292f" xml:space="preserve">            L1CGLLfCtGfC000GGL@808;         ,:;C</text>
+  <text x="20" y="214.0" class="ascii" fill="#24292f" xml:space="preserve">            i8G88@8G0@@C088808@8GC          ,:;f</text>
+  <text x="20" y="229.0" class="ascii" fill="#24292f" xml:space="preserve">             C@88888@@@@8@@@@@@0@;          ,:;t</text>
+  <text x="20" y="244.0" class="ascii" fill="#24292f" xml:space="preserve">             :@@@@@@00GG88@@@@@C:           ,:;1</text>
+  <text x="20" y="259.0" class="ascii" fill="#24292f" xml:space="preserve">              i@@@0GGG0GGG8@@8Ci            ,:;t</text>
+  <text x="20" y="274.0" class="ascii" fill="#24292f" xml:space="preserve">               f@@8880G08@@@0ffi            ,:;L</text>
+  <text x="20" y="289.0" class="ascii" fill="#24292f" xml:space="preserve">,               t0@@@8C@@@8Ltt@t            ,;i0</text>
+  <text x="20" y="304.0" class="ascii" fill="#24292f" xml:space="preserve">;                CtfGGLCf1:iC@@f           ,:;L@</text>
+  <text x="20" y="319.0" class="ascii" fill="#24292f" xml:space="preserve">::               G@L1i;;;1C8@@@0          ,::1@C</text>
+  <text x="20" y="334.0" class="ascii" fill="#24292f" xml:space="preserve"> ;:              C@@@@@@@@@@@@@81          ;180;</text>
+  <text x="20" y="349.0" class="ascii" fill="#24292f" xml:space="preserve">  ;:  ,:        :8@@@@@@@@@@@@@@1           tG;:</text>
+  <text x="20" y="364.0" class="ascii" fill="#24292f" xml:space="preserve">   ;::           0@@@@@@@@@@@@@t             :: </text>
+  <text x="20" y="379.0" class="ascii" fill="#24292f" xml:space="preserve">    ,             L@@@@@@@@@@L:                 </text>
+  <text x="20" y="394.0" class="ascii" fill="#24292f" xml:space="preserve">                   ,1fCGCLt;                    </text>
+  <text x="20" y="409.0" class="ascii" fill="#24292f" xml:space="preserve">                                                </text>
+  <text x="20" y="424.0" class="ascii" fill="#24292f" xml:space="preserve">                                                </text>
+  <text x="20" y="439.0" class="ascii" fill="#24292f" xml:space="preserve">                                     ,          </text>
+  <text x="20" y="454.0" class="ascii" fill="#24292f" xml:space="preserve">          ,                         ,           </text>
+  <text x="20" y="469.0" class="ascii" fill="#24292f" xml:space="preserve">                                   ,            </text>
+  <text x="20" y="484.0" class="ascii" fill="#24292f" xml:space="preserve">           ,                      ,             </text>
+  <text x="20" y="499.0" class="ascii" fill="#24292f" xml:space="preserve">                                 ,              </text>
   <text x="420" y="36.0" class="mono bold" fill="#0969da">abdelkarim@th3herm1t<tspan fill="#1a7f37" class="cursor"> ▊</tspan></text>
   <text x="420" y="54.0" class="mono" fill="#8c959f">────────────────────────────────────────────────────────</text>
   <text x="420" y="73.0" class="mono" xml:space="preserve"><tspan fill="#1a7f37">. </tspan><tspan fill="#953800">OS:</tspan><tspan fill="#8c959f"> ............... </tspan><tspan fill="#0a3069">Ubuntu 24.04 · 122 Docker containers</tspan></text>
@@ -58,7 +58,7 @@
   <text x="420" y="362.0" class="mono" xml:space="preserve"><tspan fill="#1a7f37">. </tspan><tspan fill="#953800">Behance:</tspan><tspan fill="#8c959f"> .............................. </tspan><tspan fill="#0a3069">abdelkarimbsalah</tspan></text>
   <text x="420" y="394.0" class="mono bold" fill="#0969da">— GitHub Stats</text>
   <text x="420" y="412.0" class="mono" fill="#8c959f">────────────────────────────────────────────────────────</text>
-  <text x="420" y="431.0" class="mono" xml:space="preserve"><tspan fill="#1a7f37">. </tspan><tspan fill="#953800">Repos:</tspan><tspan fill="#8c959f"> .................................. </tspan><tspan fill="#0a3069">20 (20 public)</tspan></text>
+  <text x="420" y="431.0" class="mono" xml:space="preserve"><tspan fill="#1a7f37">. </tspan><tspan fill="#953800">Repos:</tspan><tspan fill="#8c959f"> .................................. </tspan><tspan fill="#0a3069">88 (20 public)</tspan></text>
   <text x="420" y="451.0" class="mono" xml:space="preserve"><tspan fill="#1a7f37">. </tspan><tspan fill="#953800">Contributions:</tspan><tspan fill="#8c959f"> .................... </tspan><tspan fill="#0a3069">715 (last 12 months)</tspan></text>
   <text x="420" y="471.0" class="mono" xml:space="preserve"><tspan fill="#1a7f37">. </tspan><tspan fill="#953800">Commits:</tspan><tspan fill="#8c959f"> ........................ </tspan><tspan fill="#0a3069">710 (public + private)</tspan></text>
   <text x="420" y="491.0" class="mono" xml:space="preserve"><tspan fill="#1a7f37">. </tspan><tspan fill="#953800">Public Work:</tspan><tspan fill="#8c959f"> ................... </tspan><tspan fill="#0a3069">NeoNyx · Nyx · Dionysus</tspan></text>
