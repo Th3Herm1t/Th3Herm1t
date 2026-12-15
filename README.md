@@ -1,7 +1,7 @@
 # Abdelkarim Ben Salah
 
 **AI Systems Architect, Backend & Infrastructure Engineer**
-Tunisia (UTC+1) · Open to relocation (Germany EU Blue Card / Canada)
+Tunisia (UTC+1)
 
 [LinkedIn](https://www.linkedin.com/in/abdelkarim-b-salah/) · [Kaggle](https://www.kaggle.com/abdelkarimbsalah) · [Behance](https://www.behance.net/abdelkarimbsalah) · [abdelkarimbsalah@gmail.com](mailto:abdelkarimbsalah@gmail.com)
 
