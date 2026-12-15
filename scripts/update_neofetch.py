@@ -152,6 +152,7 @@ def render_svg(stats: dict, mode: str) -> str:
     .cursor {{ animation: blink 1.1s steps(1) infinite; }}
   </style>
   <rect width="1010" height="524" rx="12" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <circle cx="220" cy="264" r="204" fill="#0d1117" stroke="{border}" stroke-width="1.2"/>
 {chr(10).join(ascii_lines)}
 {chr(10).join(info_lines)}
 </svg>
