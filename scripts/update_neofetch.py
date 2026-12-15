@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Andrew6rant-style dark & light ASCII Neofetch SVGs from live GitHub GraphQL stats."""
+"""Generate Andrew6rant-style dark & light Unicode Braille Neofetch SVGs from live GitHub GraphQL stats."""
 from __future__ import annotations
 
 import datetime as dt
@@ -9,7 +9,7 @@ import os
 import urllib.request
 from pathlib import Path
 
-ASCII_ART = {"dark": ["                  ..............................", "                   ............,,,:,,...........", "                .....    ..,,.....,:;;;,........", "              .,,.          .,,......,;1i,.,....", "             .,           ..  .,.......,it1,,,..", "    ..      ...;:,;;i11ttLCGG:  ,........:tL:,,.", "   ..       ,.f@@8@@@@@@@@@@@0,.,.......,,,1Gi,,", "  ..        ,;@@@@@@@@@@@@@@@@t;,........,,,10i,", " ..         ,f@@@@@@@@@@@@@@@@Gi;. .......,,,t0;", "..           L@@@@@@@@@80GCCGG@L1,........,,::CG", ",.          ,1CftttffttLttttfi08GGi .......,,:18", "..          L1CGLLfCtGfC000GGL@808; .......,,:;C", "..          i8G88@8G0@@C088808@8GC.........,,:;f", "...          C@88888@@@@8@@@@@@0@; ........,,:;t", "..           :@@@@@@00GG88@@@@@C: .........,,:;1", "...           i@@@0GGG0GGG8@@8Ci ..........,,:;t", "....           f@@8880G08@@@0ffi ..........,,:;L", ",...            t0@@@8C@@@8Ltt@t .. .......,,;i0", ";....      .    .CtfGGLCf1:iC@@f  .. ......,:;L@", "::....  ..       G@L1i;;;1C8@@@0   ..   ..,::1@C", ".;:... .,     .  C@@@@@@@@@@@@@81   ,. .  .;180;", " .;:..,:        :8@@@@@@@@@@@@@@1          ,tG;:", "  .;::,,        .0@@@@@@@@@@@@@t           ..::,", "....,  ,         .L@@@@@@@@@@L:               .,", "    .   .          ,1fCGCLt;.                   ", "                                                ", "         ..                          .          ", "          ,                         .,          ", "          ,                         ,           ", "          .,                       ,            ", "           ,                      ,             ", "           ..                    ,.             "], "light": ["                                                ", "                                 ,:,,           ", "                                   :;;;,        ", "               ,,             ,      ,;1i,      ", "              ,                        ,it1,    ", "               ;:,;;i11ttLCGG:           :tL:   ", "              f@@8@@@@@@@@@@@0,            1Gi,,", "             ;@@@@@@@@@@@@@@@@t;,         , 10i,", "            ,f@@@@@@@@@@@@@@@@Gi;          , t0;", "             L@@@@@@@@@80GCCGG@L1,         ,::CG", "            ,1CftttffttLttttfi08GGi         ,:18", "            L1CGLLfCtGfC000GGL@808;         ,:;C", "            i8G88@8G0@@C088808@8GC          ,:;f", "             C@88888@@@@8@@@@@@0@;          ,:;t", "             :@@@@@@00GG88@@@@@C:           ,:;1", "              i@@@0GGG0GGG8@@8Ci            ,:;t", "               f@@8880G08@@@0ffi            ,:;L", ",               t0@@@8C@@@8Ltt@t            ,;i0", ";                CtfGGLCf1:iC@@f           ,:;L@", "::               G@L1i;;;1C8@@@0          ,::1@C", " ;:              C@@@@@@@@@@@@@81          ;180;", "  ;:  ,:        :8@@@@@@@@@@@@@@1           tG;:", "   ;::           0@@@@@@@@@@@@@t             :: ", "    ,             L@@@@@@@@@@L:                 ", "                   ,1fCGCLt;                    ", "                                                ", "                                                ", "                                     ,          ", "          ,                         ,           ", "                                   ,            ", "           ,                      ,             ", "                                 ,              "]}
+ASCII_ART = {"dark": ["⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⢀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠄⠄⠐⠀⠀⠄⠂⠄⠄⠂⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢈⠐⠄⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⢂⠁⡀⠁⠠⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠠⠈⠠⠐⠀⠀⠀⠀⠀⠀⠄⠁⠀⠀⠂⠁⡀⠀⠈⠄⠈⠀⠄⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠄⠂⢠⡀⡐⡠⣁⢌⢔⣄⣆⣬⣬⣮⣮⣶⡀⠀⠈⠄⠁⠠⠐⠈⠀⠂⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⡀⠂⠁⠀⢀⠂⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣗⢈⠀⠌⠀⠄⠀⠂⠈⡀⠡⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⢀⠀⠄⠠⡈⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⡔⠅⠌⠀⠐⠈⠀⠁⠀⠄⠂⢀⠀⠀⠀⠀", "⠀⠀⠀⠀⠂⠈⠀⠀⠀⠀⠀⡢⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⢣⢑⠈⠀⠐⠈⠀⠁⡀⠂⡀⢂⠀⠀⠀", "⠀⠀⠀⢀⠀⠠⠀⠁⠀⠁⠀⢌⣿⣿⠿⠿⠿⠿⣿⢿⠿⡛⣋⡋⣍⡩⡙⡙⣿⣼⢔⣤⠀⠁⠠⠈⢀⠠⠀⡐⢀⠀⠀⠀", "⠀⠀⠀⡀⠀⡀⠠⠐⠈⠀⢰⡆⢱⣢⡮⢖⠇⡗⡆⣢⡑⣯⣣⣫⣱⣙⣽⢰⣿⡷⣿⢮⠂⠁⠠⠐⠀⠀⠄⠠⠠⠐⡀⠀", "⠀⠀⠀⠀⡀⠀⠀⠀⡀⠠⠐⣽⡺⣿⣮⣷⣿⣽⣪⣿⣷⡱⣿⣾⡷⡿⣞⣾⣿⣿⢺⡏⠀⡀⠂⠀⠄⠁⡀⠂⠐⡀⠂⠀", "⠀⠈⠀⠄⠀⠀⠁⠀⠀⢀⠀⠸⣿⣽⣝⣯⣯⣵⣿⣿⣿⣿⣾⣾⣾⣿⣿⣿⣿⣳⣿⠁⠀⡀⠀⠂⠀⠂⢀⠈⠄⢐⠐⠀", "⠀⠈⠀⡀⠄⠁⠈⠀⠁⠀⠀⠈⢽⣿⣿⣿⣿⣿⣟⢿⡻⡺⣻⢿⣿⣿⣿⣿⣿⡓⠃⠀⠄⠀⠄⠁⠈⡀⠄⠐⠈⡀⢂⠀", "⠀⠁⢀⠀⠀⡀⠐⠀⠐⠈⠀⠐⠈⢿⣿⣿⡿⡵⣷⢷⢟⡟⣟⣫⣾⣿⡿⣯⢳⠁⠀⠄⠐⠀⡀⠂⠁⠀⡀⠂⢁⢀⢂⠂", "⠀⠈⠀⠀⡀⠀⠠⠐⠀⠀⠄⠂⠀⠘⢿⣿⣿⣿⣾⣟⠿⣻⣿⣿⣿⡿⡽⡣⣱⠅⠐⠀⠀⠂⠀⠀⠂⠁⠀⠐⡀⠄⢂⠄", "⠀⢁⠀⠁⠀⠀⠄⠀⠠⠀⠀⠄⠐⠈⠈⢞⠿⣿⣿⣿⣼⣿⡿⣿⠏⡏⢎⣶⣿⠅⠠⠀⡁⠠⠈⠀⠂⠈⢀⠁⡀⢂⠡⠂", "⠀⠀⠄⠈⠀⠄⠀⠐⠀⡀⠂⠀⠀⠀⡀⢹⣮⡘⠹⠚⠕⠕⠝⠈⣠⣪⣾⣿⣿⡇⠀⠀⠀⠄⠀⠂⢀⠁⡀⠄⢐⢐⠰⠀", "⠀⠀⠐⠀⠁⢀⠀⠡⠀⠀⠀⠀⠀⠂⠀⢸⣿⣿⣷⣶⣶⣶⣶⣟⣷⣿⣿⣿⣿⣗⠀⠀⠀⠈⠄⠀⠀⠀⠀⠂⢂⢂⠅⠀", "⠀⠀⠀⠂⠈⡀⠌⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣻⣿⣿⣿⣿⣿⣿⡷⡑⠀⠀⠀⠂⠄⠂⠐⠀⠀⠀⢅⠃⠀", "⠀⠀⠀⠠⡁⠂⠄⠀⠀⠀⠀⠀⠀⠀⠀⢟⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠅⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠻⠿⠿⠿⠟⠟⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠐⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠅⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⡀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠌⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠁⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠐⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀"], "light": ["⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⢀⡀⣀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⢴⣖⣿⣻⣽⣿⢿⣯⣿⡽⣟⣯⣷⣶⢤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢠⣾⢾⢯⣟⣷⣿⣿⣿⣿⣿⣿⣟⣿⣿⡷⣯⢿⡿⣯⣿⣢⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣟⣿⡯⣿⣽⣿⣿⣿⣿⣿⣻⣿⣟⣿⢿⣯⣿⣿⣷⢿⣟⣯⣿⢷⣗⣄⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⣰⣿⢿⣟⣯⣿⢟⢿⣻⠽⢯⠳⡻⠹⠝⠝⠝⠉⠊⠘⢿⣻⣯⣿⣻⣽⣿⣯⣷⣗⡀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⢀⣾⣻⣿⢿⣿⢽⡏⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣟⡿⣞⣿⣯⣷⡿⣷⢿⣽⣆⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⢠⣾⢿⣻⣿⡿⣿⢽⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡳⣝⣯⣿⣾⢿⣻⡿⣟⣿⣞⣦⠀⠀⠀⠀", "⠀⠀⠀⢀⣷⣿⣿⣿⢿⣿⢿⡕⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡜⡮⣿⣾⣿⢿⡿⣟⣿⣾⣻⡆⠀⠀⠀", "⠀⠀⠀⣶⣿⣯⣿⣾⣿⣿⣿⣏⠀⠀⣀⣀⣀⡀⡀⠀⣀⣠⠤⡖⡖⡖⢦⢦⠀⠙⡸⠛⣿⣾⡿⣿⢿⣻⣾⢯⣟⡆⠀⠀", "⠀⠀⣸⣿⣻⣿⣻⣿⣽⣷⡏⢳⡣⠋⢕⢩⡸⢌⢝⠏⢗⠠⡃⠖⠔⠦⠡⡣⠀⠑⡀⢑⣽⣾⡿⣿⢿⣿⣽⢿⣽⢾⠀⠀", "⠀⠀⣿⣽⣿⣟⣿⣟⣿⣽⣯⠂⢅⠀⠅⠁⠈⠀⡕⠀⠈⢆⡀⠈⢀⢁⠠⠃⠀⠀⡅⢰⣿⣽⡿⣿⣟⣷⡿⣿⡽⣿⠅⠀", "⠀⢘⣿⣿⣽⣿⣻⣿⢿⣟⣿⡥⠀⠂⠔⠀⠂⠋⠀⠀⠀⠀⠈⠈⠀⠀⠀⠀⠀⠄⠁⣾⣟⣷⣿⡿⣯⣿⣟⣯⣿⡽⡯⠀", "⠀⣸⣿⣾⣿⣽⣿⣟⣿⣿⢿⣿⠄⠀⠀⠀⠀⠀⡀⡀⡐⢌⢀⢀⠀⠀⠀⠀⠀⢥⣾⣻⣟⣿⣷⣿⢿⣷⢿⣻⡾⣯⢿⡀", "⠀⣟⣿⣾⣿⣽⣷⣿⣿⣻⣿⡿⣿⠀⠀⠀⠠⡂⢁⢁⢁⢄⠤⠰⠀⠀⠀⠄⡅⣷⣿⣟⣿⢿⡾⣟⣿⣻⣟⣯⣿⡽⣗⡇", "⠀⣻⣯⣿⣾⣿⣯⣿⣟⣿⣟⣿⣿⣧⠂⠀⠀⠈⠀⠠⣀⠄⠀⠀⠀⢀⠅⣱⠕⢽⣾⣿⣻⣿⡿⣿⣟⣿⣽⣯⣷⣟⣗⡇", "⠀⢻⣿⣽⣿⣾⣿⣽⣿⣟⣿⣿⣽⡿⣯⡄⣂⠀⠀⠀⠃⠀⢀⠀⣰⢰⡱⠃⠀⢽⣿⡽⣿⣷⣿⣿⣻⣽⡿⣾⣗⣟⣞⠂", "⠀⢸⣷⣿⣯⣿⣽⣿⣽⣟⣯⣷⣿⣿⣿⡆⠑⢧⣆⣥⣪⣪⣴⡷⡟⠕⠐⠀⠀⢸⣿⣿⣿⢾⣷⣿⣻⣯⣿⣻⣞⡷⣝⠀", "⠀⠈⣷⣿⣽⡿⣯⢿⣾⣿⣿⣿⣿⣿⣿⡇⠀⠀⠈⠉⠉⠉⠁⠁⠀⠀⠀⠀⠀⠨⣿⣿⣿⣯⢿⣿⣿⣿⣾⣽⣞⡽⡊⠀", "⠀⠀⢹⣾⣟⡿⣽⣿⣿⣿⣿⣿⣿⣿⣿⠡⠀⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⠀⠀⠐⢵⣿⣿⣿⣟⣯⣷⣿⣿⣿⣷⣝⠀⠀", "⠀⠀⠈⡾⣳⣯⢿⣿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡏⠀⠀", "⠀⠀⠀⠘⣿⣯⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡗⠀⠀⠀", "⠀⠀⠀⠀⠹⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣤⣄⣀⣀⣀⣀⣤⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠁⠀⠀⠀", "⠀⠀⠀⠀⠀⠘⣿⣯⣿⣿⣿⣿⣿⣿⣿⣿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣻⣿⡟⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠈⢻⢾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣻⢿⣿⠋⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠙⢽⣿⣿⣿⣿⣷⣿⣿⣿⣿⣿⣿⣿⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢯⠟⠁⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⣿⣿⣿⣿⣿⣟⣿⣿⣿⣽⣿⣿⣿⣯⣿⣿⣿⡿⣿⣿⡿⠓⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠻⢟⣯⣿⣿⣿⣿⣿⣿⣿⣟⣿⣿⣿⣿⠿⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠛⠛⠛⠛⠙⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀"]}
 
 QUERY = """
 query($login: String!) {
@@ -54,7 +54,6 @@ def fetch_stats(login: str, token: str) -> dict:
 
 
 def dot_line(key: str, val: str, width: int = 56) -> tuple[str, str, str]:
-    # Returns (key_part, dots, val_part)
     k = f"{key}:"
     dots_n = max(2, width - len(k) - len(val) - 2)
     return k, "." * dots_n, val
@@ -64,8 +63,7 @@ def render_svg(stats: dict, mode: str) -> str:
     dark = mode == "dark"
     bg = "#161b22" if dark else "#f6f8fa"
     border = "#30363d" if dark else "#d0d7de"
-    ascii_fg = "#c9d1d9" if dark else "#24292f"
-    fg = "#c9d1d9" if dark else "#24292f"
+    ascii_fg = "#e6edf3" if dark else "#1f2328"
     key_fg = "#ffa657" if dark else "#953800"
     val_fg = "#a5d6ff" if dark else "#0a3069"
     dot_fg = "#484f58" if dark else "#8c959f"
@@ -75,9 +73,9 @@ def render_svg(stats: dict, mode: str) -> str:
 
     ascii_lines = []
     for idx, line in enumerate(ASCII_ART[mode]):
-        y = 34 + idx * 15.0
+        y = 42 + idx * 16.5
         ascii_lines.append(
-            f'  <text x="20" y="{y:.1f}" class="ascii" fill="{ascii_fg}" xml:space="preserve">{html.escape(line)}</text>'
+            f'  <text x="26" y="{y:.1f}" class="braille" fill="{ascii_fg}" xml:space="preserve">{html.escape(line)}</text>'
         )
 
     items = [
@@ -85,9 +83,9 @@ def render_svg(stats: dict, mode: str) -> str:
         ("RULE", "─" * 56),
         ("KV", "OS", "Ubuntu 24.04 · 122 Docker containers"),
         ("KV", "Uptime", f"{stats['years']}+ years on GitHub"),
-        ("KV", "Host", "aion-01 / nyx (Tailscale mesh)"),
+        ("KV", "Infra", "Hetzner Cloud · Docker · Traefik"),
         ("KV", "Kernel", "Python, Rust, TypeScript, SQL"),
-        ("KV", "Stack", "FastAPI, PostgreSQL, Redis, Traefik"),
+        ("KV", "Stack", "FastAPI, PostgreSQL, Redis, Next.js"),
         ("KV", "Systems", "Multi-Agent, LinkML, visual-id, Typst"),
         ("KV", "Data", "35.9M-row PG foundation · Hindsight"),
         ("KV", "Roles", "OMNISCIENTIA · ESPIMA · Propulsia.ai"),
@@ -141,7 +139,7 @@ def render_svg(stats: dict, mode: str) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 985 524" width="100%" fill="none">
   <style>
-    .ascii {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13px; }}
+    .braille {{ font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; letter-spacing: 0.4px; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; }}
     .bold {{ font-weight: 700; }}
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
@@ -162,7 +160,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     for mode in ("dark", "light"):
         (out / f"{mode}_mode.svg").write_text(render_svg(stats, mode), encoding="utf-8")
-    print("Generated Andrew6rant-style SVGs:", stats)
+    print("Generated Braille Neofetch SVGs:", stats)
 
 
 if __name__ == "__main__":
