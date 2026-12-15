@@ -1,29 +1,33 @@
-# Abdelkarim Ben Salah
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/plate-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/plate-light.svg">
+  <img alt="Abdelkarim Ben Salah — System Topology" src="./assets/plate-dark.svg" width="100%">
+</picture>
 
-**AI Systems Architect, Backend & Infrastructure Engineer**
-Tunisia (UTC+1)
+<br>
 
-[LinkedIn](https://www.linkedin.com/in/abdelkarim-b-salah/) · [Kaggle](https://www.kaggle.com/abdelkarimbsalah) · [Behance](https://www.behance.net/abdelkarimbsalah) · [abdelkarimbsalah@gmail.com](mailto:abdelkarimbsalah@gmail.com)
+Founder at **OMNISCIENTIA**, AI Lecturer & Platform Architect at **ESPIMA Business School**, and Technical Lead at **Propulsia.ai**.
+I build and operate production Linux infrastructure, Python/TypeScript/Rust systems, and agentic pipelines where deterministic code handles verification and execution.
+
+<br>
+
+| # | System | Scope | Stack |
+| :-: | :--- | :--- | :--- |
+| `01` | **aion-01 / REGNUM** | 122-container production estate, multi-harness agent runtime, Tailscale gateways, storage hardening (`180 -> 6 GiB`) | `Linux` `Docker` `Traefik` `Python` `LiteLLM` |
+| `02` | **OMNISCIENTIA** | `35.9M`-row PostgreSQL entity foundation with API, UI, and MCP tooling | `PostgreSQL` `FastAPI` `SQLAlchemy` `MCP` |
+| `03` | **EBS-courseware** | 3-year Agentic AI curriculum (12 cohorts, 170 students), 90-page Typst textbook (894 tests), faculty APIs & NocoBase plane | `Typst` `Next.js` `FastAPI` `NocoBase` |
+| `04` | **visual-id / ITQAN** | Rust procedural graphics engine (~72 effects, WebGPU + MCP) & 14-primitive LinkML adaptive learning ontology | `Rust` `WebGPU` `LinkML` `Python` |
+| `05` | **Headless ERP & OR** | Odoo 18 + NestJS + React/Vite platform, Vernicolor manufacturing traceability, 2E-VRP & 3D bin-packing solvers | `Odoo` `NestJS` `TypeScript` `PyQt5` |
+
+<br>
+
+<sub>Most production & client repositories above are private. Public work: <a href="https://github.com/Th3Herm1t/NeoNyx">NeoNyx</a> · <a href="https://github.com/Th3Herm1t/Nyx">Nyx</a> · <a href="https://github.com/Th3Herm1t/Dionysus">Dionysus</a> · <a href="https://www.kaggle.com/abdelkarimbsalah">Kaggle (nyx-2-1)</a></sub>
 
 ---
 
-### What I Build
-
-- **Production Linux & Container Infrastructure:** Sole operator of a 122-container Docker estate on Hetzner (Ubuntu 24.04, Traefik, Coolify, PostgreSQL, MariaDB, Redis, Tailscale private gateways). Automated backups, storage hardening (`180 GiB -> 6 GiB`), and live security incident response.
-- **AI & Agentic Systems:** Multi-agent orchestration harnesses, persistent memory layers, LiteLLM gateways, LinkML/ontology engineering (`ITQAN`), structured extraction, and automated verification gates.
-- **Backend, Data & ERP/CRM Platforms:** Python (`FastAPI`, `SQLAlchemy`), TypeScript (`React`, `Next.js`, `NestJS`), Rust (`visual-id` procedural graphics engine + MCP server), PostgreSQL (`35.9M`-row data foundation at OMNISCIENTIA), and headless ERP/CRM integrations (`Odoo`, `Frappe`, `NocoBase`, `HubSpot`, `Stripe`).
-- **University AI Teaching & Publication Pipelines:** AI Lecturer & Platform Architect at **ESPIMA Business School (EBS)** — architected a 3-year Agentic AI curriculum across 12 cohorts (170 students), shipped a 90-page Year-1 textbook via a deterministic Typst pipeline (894-test regression suite), and built the university's faculty APIs and NocoBase teacher control plane.
-- **Operations Research & Industrial Software:** Master's & Bachelor's in Logistics & Transportation Engineering (ISTLS Sousse). Built a Python manufacturing traceability system at Vernicolor (adopted across production, R&D, and logistics), a two-echelon VRP solver, and a 3D container-loading optimizer.
-
-### Core Stack
-
-`Python` · `FastAPI` · `TypeScript` · `Next.js` · `Node.js` · `Rust` · `PostgreSQL` · `Redis` · `Docker` · `Linux` · `Traefik` · `Odoo` · `Frappe` · `LinkML` · `Typst`
-
-### Public Work & Links
-
-Most of my client and production repositories (`OMNISCIENTIA`, `EBS-courseware`, `REGNUM`, `ITQAN`, `visual-id`, `odoo-frontend`) are private. Public artifacts and code samples:
-
-- **Kaggle Dataset & Notebook:** [NeoNyx (`nyx-2-1`, CC BY-SA 4.0)](https://www.kaggle.com/abdelkarimbsalah)
-- **ML & NLP:** [`NeoNyx`](https://github.com/Th3Herm1t/NeoNyx) · [`Nyx`](https://github.com/Th3Herm1t/Nyx) · [`Data-collection---NeoNyx`](https://github.com/Th3Herm1t/Data-collection---NeoNyx)
-- **Media & Automation:** [`Dionysus`](https://github.com/Th3Herm1t/Dionysus)
-- **Open-Source Agent Ecosystem:** [`hindsight`](https://github.com/Th3Herm1t/hindsight) · [`mastra`](https://github.com/Th3Herm1t/mastra)
+<p align="center">
+  <a href="https://www.linkedin.com/in/abdelkarim-b-salah/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://www.kaggle.com/abdelkarimbsalah">Kaggle</a> &nbsp;·&nbsp;
+  <a href="https://www.behance.net/abdelkarimbsalah">Behance</a> &nbsp;·&nbsp;
+  <a href="mailto:abdelkarimbsalah@gmail.com">Email</a>
+</p>

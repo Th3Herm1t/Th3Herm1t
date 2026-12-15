@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="100%" fill="none">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    .p1 { animation: pulse 3.2s ease-in-out infinite; }
+    .p2 { animation: pulse 3.2s ease-in-out 0.8s infinite; }
+    .p3 { animation: pulse 3.2s ease-in-out 1.6s infinite; }
+    .p4 { animation: pulse 3.2s ease-in-out 2.4s infinite; }
+  </style>
+  <defs>
+    <pattern id="grid-l" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" stroke="#eaedf2" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="920" height="260" rx="8" fill="#fbfcfd" stroke="#d8dee6" stroke-width="1"/>
+  <rect width="920" height="260" rx="8" fill="url(#grid-l)"/>
+
+  <!-- Top metadata bar -->
+  <text x="28" y="30" class="mono" font-size="10.5" fill="#647082" letter-spacing="1.4">TH3HERM1T // SYSTEM TOPOLOGY</text>
+  <text x="892" y="30" class="mono" font-size="10.5" fill="#647082" text-anchor="end" letter-spacing="1">36.8°N 10.2°E · UTC+1</text>
+  <line x1="28" y1="42" x2="892" y2="42" stroke="#d8dee6" stroke-width="1"/>
+
+  <!-- Name + positioning -->
+  <text x="28" y="82" class="sans" font-size="26" font-weight="600" fill="#111827" letter-spacing="-0.4">Abdelkarim Ben Salah</text>
+  <text x="28" y="104" class="mono" font-size="12" fill="#4b5563">Systems Architect · Backend &amp; Linux Infrastructure · Applied AI · Operations Research</text>
+
+  <!-- Connecting spine -->
+  <line x1="132" y1="184" x2="788" y2="184" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+  <!-- Node 01: INFRA -->
+  <g transform="translate(28, 134)">
+    <rect width="196" height="96" rx="5" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+    <circle cx="16" cy="18" r="3" fill="#16a34a" class="p1"/>
+    <text x="26" y="21" class="mono" font-size="10" fill="#647082" letter-spacing="1">01 · INFRASTRUCTURE</text>
+    <text x="14" y="47" class="sans" font-size="14" font-weight="600" fill="#111827">122-Container Estate</text>
+    <text x="14" y="66" class="mono" font-size="10.5" fill="#374151">Linux · Docker · Traefik</text>
+    <text x="14" y="82" class="mono" font-size="10.5" fill="#647082">Tailscale · PG · Redis</text>
+  </g>
+
+  <!-- Node 02: AGENTS -->
+  <g transform="translate(248, 134)">
+    <rect width="196" height="96" rx="5" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+    <circle cx="16" cy="18" r="3" fill="#2563eb" class="p2"/>
+    <text x="26" y="21" class="mono" font-size="10" fill="#647082" letter-spacing="1">02 · AGENTS &amp; DATA</text>
+    <text x="14" y="47" class="sans" font-size="14" font-weight="600" fill="#111827">Multi-Harness + KG</text>
+    <text x="14" y="66" class="mono" font-size="10.5" fill="#374151">Python · FastAPI · LinkML</text>
+    <text x="14" y="82" class="mono" font-size="10.5" fill="#647082">35.9M-row PG · LiteLLM</text>
+  </g>
+
+  <!-- Node 03: CRAFT -->
+  <g transform="translate(468, 134)">
+    <rect width="196" height="96" rx="5" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+    <circle cx="16" cy="18" r="3" fill="#d97706" class="p3"/>
+    <text x="26" y="21" class="mono" font-size="10" fill="#647082" letter-spacing="1">03 · GRAPHICS &amp; PRINT</text>
+    <text x="14" y="47" class="sans" font-size="14" font-weight="600" fill="#111827">visual-id + Typst</text>
+    <text x="14" y="66" class="mono" font-size="10.5" fill="#374151">Rust · WebGPU · MCP</text>
+    <text x="14" y="82" class="mono" font-size="10.5" fill="#647082">90p textbook · 894 tests</text>
+  </g>
+
+  <!-- Node 04: OR & ERP -->
+  <g transform="translate(688, 134)">
+    <rect width="204" height="96" rx="5" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+    <circle cx="16" cy="18" r="3" fill="#9333ea" class="p4"/>
+    <text x="26" y="21" class="mono" font-size="10" fill="#647082" letter-spacing="1">04 · OR &amp; PLATFORMS</text>
+    <text x="14" y="47" class="sans" font-size="14" font-weight="600" fill="#111827">ERP · VRP · Traceability</text>
+    <text x="14" y="66" class="mono" font-size="10.5" fill="#374151">Odoo · NestJS · Next.js</text>
+    <text x="14" y="82" class="mono" font-size="10.5" fill="#647082">2E-VRP · 3D Bin-Packing</text>
+  </g>
+</svg>
