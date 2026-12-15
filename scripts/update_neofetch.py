@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Andrew6rant-style dark & light full-color high-res ASCII Neofetch SVGs from live GitHub GraphQL stats."""
+"""Generate gallery-grade dark & light Neofetch SVGs (White Tree of Gondor + live GitHub GraphQL telemetry)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -28,7 +28,7 @@ query($login: String!) {
 
 
 def fetch_stats(login: str, token: str) -> dict:
-    fallback = {"contribs": 715, "commits": 710, "repos": 88, "public_repos": 20, "years": 5}
+    fallback = {"contribs": 720, "commits": 712, "repos": 88, "public_repos": 20, "years": 5}
     if not token:
         return fallback
     req = urllib.request.Request(
@@ -53,27 +53,33 @@ def fetch_stats(login: str, token: str) -> dict:
         return fallback
 
 
-def dot_line(key: str, val: str, width: int = 56) -> tuple[str, str, str]:
-    k = f"{key}:"
-    dots_n = max(2, width - len(k) - len(val) - 2)
-    return k, "." * dots_n, val
+def dot_line(key: str, val: str, width: int = 58) -> tuple[str, str, str]:
+    dots_n = max(2, width - len(key) - len(val) - 2)
+    return key, "." * dots_n, val
 
 
 def render_svg(stats: dict, mode: str) -> str:
     dark = mode == "dark"
-    bg = "#0d1117" if dark else "#f6f8fa"
-    border = "#1e3a2b" if dark else "#c9ddd1"
-    ring_stroke = "#1f5e3b" if dark else "#00a848"
-    key_fg = "#6ee7a8" if dark else "#15803d"
-    val_fg = "#e6edf3" if dark else "#1f2328"
-    dot_fg = "#354a3f" if dark else "#8fa397"
+    bg1 = "#090d12" if dark else "#fbfcfa"
+    bg2 = "#0d131a" if dark else "#f2f6f4"
+    border = "#1a3326" if dark else "#cfe0d6"
+    corner = "#00ff66" if dark else "#00a848"
+    grid_dot = "#16261e" if dark else "#dce8e1"
+    glow_col = "#00ff66" if dark else "#00c853"
+    glow_op = "0.14" if dark else "0.09"
+    key_fg = "#5eeaa0" if dark else "#15803d"
+    val_fg = "#eef4f0" if dark else "#161b18"
+    muted = "#637a6e" if dark else "#5d7367"
+    dot_fg = "#2d4538" if dark else "#a5bab0"
+    rule_fg = "#1c3327" if dark else "#d2e2d9"
     head_fg = "#00ff66" if dark else "#008f3d"
     acc_fg = "#00ff66" if dark else "#00c853"
+    quote_fg = "#b8d4c4" if dark else "#2f473a"
     updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d UTC")
 
     ascii_lines = []
     for idx, runs in enumerate(COLOR_ASCII[mode]):
-        y = 34 + idx * 12.2
+        y = 40 + idx * 11.7
         spans = []
         for col, txt in runs:
             esc = html.escape(txt)
@@ -82,88 +88,126 @@ def render_svg(stats: dict, mode: str) -> str:
             else:
                 spans.append(esc)
         ascii_lines.append(
-            f'  <text x="220" y="{y:.1f}" class="art" text-anchor="middle" xml:space="preserve">{"".join(spans)}</text>'
+            f'  <text x="214" y="{y:.1f}" class="art" text-anchor="middle" xml:space="preserve">{"".join(spans)}</text>'
         )
 
-    items = [
-        ("QUOTE", "“No tree, it is said, can grow to heaven unless its roots"),
-        ("QUOTE", " reach down to hell.”  — C.G. Jung"),
-        ("BLANK", ""),
-        ("HEADER", "abdelkarim@th3herm1t"),
-        ("RULE", "─" * 56),
-        ("KV", "OS", "Ubuntu 24.04 · 122 Docker containers"),
-        ("KV", "Uptime", f"{stats['years']}+ years on GitHub"),
-        ("KV", "Infra", "Hetzner Cloud · Docker · Traefik"),
-        ("KV", "Kernel", "Python, Rust, TypeScript, SQL"),
-        ("KV", "Stack", "FastAPI, PostgreSQL, Redis, Next.js"),
-        ("KV", "Systems", "Multi-Agent, LinkML, visual-id, Typst"),
-        ("KV", "Data", "35.9M-row PG foundation · Hindsight"),
-        ("KV", "Roles", "OMNISCIENTIA · ESPIMA · Propulsia.ai"),
-        ("KV", "Languages", "English (C2), French, Arabic, DE (A1)"),
-        ("BLANK", ""),
-        ("SECTION", "Contact"),
-        ("RULE", "─" * 56),
-        ("KV", "Email", "abdelkarimbsalah@gmail.com"),
-        ("KV", "LinkedIn", "in/abdelkarim-b-salah"),
-        ("KV", "Kaggle", "abdelkarimbsalah (nyx-2-1)"),
-        ("KV", "Behance", "abdelkarimbsalah"),
-        ("BLANK", ""),
-        ("SECTION", "GitHub Stats"),
-        ("RULE", "─" * 56),
-        ("KV", "Repos", f"{stats['repos']} ({stats['public_repos']} public)"),
-        ("KV", "Contributions", f"{stats['contribs']:,} (last 12 months)"),
-        ("KV", "Commits", f"{stats['commits']:,} (public + private)"),
-        ("KV", "Public Work", "NeoNyx · Nyx · Dionysus"),
-        ("KV", "Synced", updated),
+    sections = [
+        ("SYSTEM", [
+            ("OS", "Ubuntu 24.04 · 122 Docker containers"),
+            ("Uptime", f"{stats['years']}+ years on GitHub"),
+            ("Infra", "Hetzner Cloud · Docker · Traefik"),
+            ("Kernel", "Python, Rust, TypeScript, SQL"),
+            ("Stack", "FastAPI, PostgreSQL, Redis, Next.js"),
+            ("Systems", "Multi-Agent, LinkML, visual-id, Typst"),
+            ("Data", "35.9M-row PG foundation · Hindsight"),
+            ("Roles", "OMNISCIENTIA · ESPIMA · Propulsia.ai"),
+            ("Languages", "English (C2), French, Arabic, DE (A1)"),
+        ]),
+        ("CONTACT", [
+            ("Email", "abdelkarimbsalah@gmail.com"),
+            ("LinkedIn", "in/abdelkarim-b-salah"),
+            ("Kaggle", "abdelkarimbsalah (nyx-2-1)"),
+            ("Behance", "abdelkarimbsalah"),
+        ]),
+        ("TELEMETRY", [
+            ("Repos", f"{stats['repos']} ({stats['public_repos']} public)"),
+            ("Contributions", f"{stats['contribs']:,} (last 12 months)"),
+            ("Commits", f"{stats['commits']:,} (public + private)"),
+            ("Public Work", "NeoNyx · Nyx · Dionysus"),
+        ]),
     ]
 
-    info_lines = []
-    y = 38.0
-    x0 = 442
-    for row in items:
-        kind = row[0]
-        if kind == "BLANK":
-            y += 12.0
-            continue
-        if kind == "QUOTE":
-            info_lines.append(
-                f'  <text x="{x0}" y="{y:.1f}" class="quote" fill="{key_fg}" xml:space="preserve">{html.escape(row[1])}</text>'
-            )
-            y += 17.5
-        elif kind == "HEADER":
-            info_lines.append(
-                f'  <text x="{x0}" y="{y:.1f}" class="mono bold" fill="{head_fg}">{html.escape(row[1])}<tspan fill="{acc_fg}" class="cursor"> ▊</tspan></text>'
-            )
-            y += 18.0
-        elif kind == "SECTION":
-            info_lines.append(f'  <text x="{x0}" y="{y:.1f}" class="mono bold" fill="{head_fg}">— {html.escape(row[1])}</text>')
-            y += 18.0
-        elif kind == "RULE":
-            info_lines.append(f'  <text x="{x0}" y="{y:.1f}" class="mono" fill="{dot_fg}">{html.escape(row[1])}</text>')
-            y += 19.0
-        elif kind == "KV":
-            k, dots, v = dot_line(row[1], row[2], width=56)
+    x0 = 446
+    x_end = 978
+    info_lines = [
+        f'  <rect x="{x0}" y="26" width="2.5" height="44" rx="1.2" fill="{acc_fg}" opacity="0.85"/>',
+        f'  <text x="{x0 + 14}" y="40" class="quote" fill="{quote_fg}">“No tree, it is said, can grow to heaven</text>',
+        f'  <text x="{x0 + 14}" y="56" class="quote" fill="{quote_fg}"> unless its roots reach down to hell.”</text>',
+        f'  <text x="{x_end}" y="68" class="micro" fill="{muted}" text-anchor="end">— C.G. JUNG · AION</text>',
+        f'  <text x="{x0}" y="102" class="prompt" fill="{head_fg}">abdelkarim<tspan fill="{muted}">@</tspan>th3herm1t<tspan fill="{acc_fg}" class="cursor" filter="url(#glow)"> ▊</tspan></text>',
+    ]
+
+    y = 128.0
+    for sec_title, kvs in sections:
+        label_w = len(sec_title) * 8.2 + 16
+        info_lines.append(
+            f'  <text x="{x0}" y="{y:.1f}" class="eyebrow" fill="{head_fg}">{sec_title}</text>'
+            f'  <line x1="{x0 + label_w:.1f}" y1="{y - 3.5:.1f}" x2="{x_end}" y2="{y - 3.5:.1f}" stroke="{rule_fg}" stroke-width="1"/>'
+        )
+        y += 20.0
+        for k, v in kvs:
+            k_txt, dots, v_txt = dot_line(k, v, width=58)
             info_lines.append(
                 f'  <text x="{x0}" y="{y:.1f}" class="mono" xml:space="preserve">'
-                f'<tspan fill="{acc_fg}">. </tspan>'
-                f'<tspan fill="{key_fg}">{html.escape(k)}</tspan>'
+                f'<tspan fill="{key_fg}">{html.escape(k_txt)}</tspan>'
                 f'<tspan fill="{dot_fg}"> {dots} </tspan>'
-                f'<tspan fill="{val_fg}">{html.escape(v)}</tspan></text>'
+                f'<tspan fill="{val_fg}">{html.escape(v_txt)}</tspan></text>'
             )
-            y += 20.0
+            y += 19.2
+        y += 13.0
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 568" width="100%" fill="none">
+    brackets = f"""  <g stroke="{corner}" stroke-width="1.3" opacity="0.55" fill="none">
+    <path d="M 14 28 L 14 14 L 28 14"/>
+    <path d="M 996 14 L 1010 14 L 1010 28"/>
+    <path d="M 14 554 L 14 568 L 28 568"/>
+    <path d="M 996 568 L 1010 568 L 1010 554"/>
+  </g>"""
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 582" width="100%" fill="none">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{bg1}"/>
+      <stop offset="100%" stop-color="{bg2}"/>
+    </linearGradient>
+    <radialGradient id="tree-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{glow_col}" stop-opacity="{glow_op}"/>
+      <stop offset="65%" stop-color="{glow_col}" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="{glow_col}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vdiv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{rule_fg}" stop-opacity="0"/>
+      <stop offset="15%" stop-color="{rule_fg}" stop-opacity="1"/>
+      <stop offset="85%" stop-color="{rule_fg}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{rule_fg}" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.85" fill="{grid_dot}"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
   <style>
-    .art {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 10.2px; font-weight: 700; }}
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; }}
-    .bold {{ font-weight: 700; }}
-    .quote {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12.5px; font-style: italic; opacity: 0.92; }}
+    .art {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 9.8px; font-weight: 700; }}
+    .prompt {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }}
+    .eyebrow {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 2.2px; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13.5px; }}
+    .quote {{ font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; font-style: italic; letter-spacing: 0.15px; }}
+    .micro {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 10px; letter-spacing: 1.4px; }}
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    @keyframes breathe {{ 0%, 100% {{ opacity: 0.72; }} 50% {{ opacity: 1; }} }}
     .cursor {{ animation: blink 1.1s steps(1) infinite; }}
+    .aura {{ animation: breathe 5.5s ease-in-out infinite; }}
   </style>
-  <rect width="1010" height="568" rx="12" fill="{bg}" stroke="{border}" stroke-width="1"/>
+
+  <rect x="0.5" y="0.5" width="1023" height="581" rx="14" fill="url(#bg-grad)" stroke="{border}" stroke-width="1"/>
+  <rect x="1" y="1" width="1022" height="580" rx="14" fill="url(#dot-grid)" opacity="0.65"/>
+{brackets}
+
+  <ellipse cx="214" cy="276" rx="195" ry="230" fill="url(#tree-glow)" class="aura"/>
+  <line x1="416" y1="26" x2="416" y2="534" stroke="url(#vdiv)" stroke-width="1"/>
+
 {chr(10).join(ascii_lines)}
+
 {chr(10).join(info_lines)}
+
+  <line x1="28" y1="544" x2="996" y2="544" stroke="{rule_fg}" stroke-width="1" opacity="0.75"/>
+  <text x="32" y="563" class="micro" fill="{muted}">36.8°N 10.2°E · UTC+1 · WHITE TREE OF GONDOR</text>
+  <text x="992" y="563" class="micro" fill="{muted}" text-anchor="end">AUTO-SYNCED · {updated}</text>
 </svg>
 """
 
@@ -176,7 +220,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     for mode in ("dark", "light"):
         (out / f"{mode}_mode.svg").write_text(render_svg(stats, mode), encoding="utf-8")
-    print("Generated Color ASCII Neofetch SVGs:", stats)
+    print("Generated gallery-grade SVGs:", stats)
 
 
 if __name__ == "__main__":
