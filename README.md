@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark_mode.svg?v=4">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light_mode.svg?v=4">
-  <img alt="Abdelkarim Ben Salah — Neofetch" src="./assets/dark_mode.svg?v=4" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark_mode.svg?v=5">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light_mode.svg?v=5">
+  <img alt="Abdelkarim Ben Salah — Neofetch" src="./assets/dark_mode.svg?v=5" width="100%">
 </picture>
 
 <p align="center">
