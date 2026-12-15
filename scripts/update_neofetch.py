@@ -62,12 +62,13 @@ def dot_line(key: str, val: str, width: int = 56) -> tuple[str, str, str]:
 def render_svg(stats: dict, mode: str) -> str:
     dark = mode == "dark"
     bg = "#0d1117" if dark else "#f6f8fa"
-    border = "#30363d" if dark else "#d0d7de"
-    key_fg = "#ffa657" if dark else "#953800"
-    val_fg = "#a5d6ff" if dark else "#0a3069"
-    dot_fg = "#484f58" if dark else "#8c959f"
-    head_fg = "#58a6ff" if dark else "#0969da"
-    acc_fg = "#7ee787" if dark else "#1a7f37"
+    border = "#1e3a2b" if dark else "#c9ddd1"
+    ring_stroke = "#1f5e3b" if dark else "#00a848"
+    key_fg = "#6ee7a8" if dark else "#15803d"
+    val_fg = "#e6edf3" if dark else "#1f2328"
+    dot_fg = "#354a3f" if dark else "#8fa397"
+    head_fg = "#00ff66" if dark else "#008f3d"
+    acc_fg = "#00ff66" if dark else "#00c853"
     updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d UTC")
 
     ascii_lines = []
@@ -152,7 +153,7 @@ def render_svg(stats: dict, mode: str) -> str:
     .cursor {{ animation: blink 1.1s steps(1) infinite; }}
   </style>
   <rect width="1010" height="524" rx="12" fill="{bg}" stroke="{border}" stroke-width="1"/>
-  <circle cx="220" cy="264" r="204" fill="#0d1117" stroke="{border}" stroke-width="1.2"/>
+  <circle cx="220" cy="264" r="204" fill="#0d1117" stroke="{ring_stroke}" stroke-width="1.4"/>
 {chr(10).join(ascii_lines)}
 {chr(10).join(info_lines)}
 </svg>
