@@ -73,9 +73,9 @@ def render_svg(stats: dict, mode: str) -> str:
 
     ascii_lines = []
     for idx, line in enumerate(ASCII_ART[mode]):
-        y = 42 + idx * 16.5
+        y = 48 + idx * 15.2
         ascii_lines.append(
-            f'  <text x="26" y="{y:.1f}" class="braille" fill="{ascii_fg}" xml:space="preserve">{html.escape(line)}</text>'
+            f'  <text x="22" y="{y:.1f}" class="braille" fill="{ascii_fg}" xml:space="preserve">{html.escape(line)}</text>'
         )
 
     items = [
@@ -109,7 +109,7 @@ def render_svg(stats: dict, mode: str) -> str:
 
     info_lines = []
     y = 36.0
-    x0 = 420
+    x0 = 438
     for row in items:
         kind = row[0]
         if kind == "BLANK":
@@ -137,15 +137,15 @@ def render_svg(stats: dict, mode: str) -> str:
             )
             y += 20.0
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 985 524" width="100%" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005 524" width="100%" fill="none">
   <style>
-    .braille {{ font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; letter-spacing: 0.4px; }}
+    .braille {{ font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.2px; letter-spacing: 0px; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; }}
     .bold {{ font-weight: 700; }}
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
     .cursor {{ animation: blink 1.1s steps(1) infinite; }}
   </style>
-  <rect width="985" height="524" rx="12" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <rect width="1005" height="524" rx="12" fill="{bg}" stroke="{border}" stroke-width="1"/>
 {chr(10).join(ascii_lines)}
 {chr(10).join(info_lines)}
 </svg>
