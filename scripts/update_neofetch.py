@@ -72,7 +72,7 @@ def render_svg(stats: dict, mode: str) -> str:
 
     ascii_lines = []
     for idx, runs in enumerate(COLOR_ASCII):
-        y = 74 + idx * 9.3
+        y = 86 + idx * 8.8
         spans = []
         for col, txt in runs:
             esc = html.escape(txt)
@@ -81,7 +81,7 @@ def render_svg(stats: dict, mode: str) -> str:
             else:
                 spans.append(esc)
         ascii_lines.append(
-            f'  <text x="26" y="{y:.1f}" class="art" xml:space="preserve">{"".join(spans)}</text>'
+            f'  <text x="220" y="{y:.1f}" class="art" text-anchor="middle" xml:space="preserve">{"".join(spans)}</text>'
         )
 
     items = [
@@ -145,7 +145,7 @@ def render_svg(stats: dict, mode: str) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 524" width="100%" fill="none">
   <style>
-    .art {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 8.1px; font-weight: 700; }}
+    .art {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 7.8px; font-weight: 700; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; }}
     .bold {{ font-weight: 700; }}
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
