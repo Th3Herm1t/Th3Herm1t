@@ -73,7 +73,7 @@ def render_svg(stats: dict, mode: str) -> str:
 
     ascii_lines = []
     for idx, runs in enumerate(COLOR_ASCII[mode]):
-        y = 35 + idx * 11.2
+        y = 34 + idx * 12.2
         spans = []
         for col, txt in runs:
             esc = html.escape(txt)
@@ -86,6 +86,9 @@ def render_svg(stats: dict, mode: str) -> str:
         )
 
     items = [
+        ("QUOTE", "“No tree, it is said, can grow to heaven unless its roots"),
+        ("QUOTE", " reach down to hell.”  — C.G. Jung"),
+        ("BLANK", ""),
         ("HEADER", "abdelkarim@th3herm1t"),
         ("RULE", "─" * 56),
         ("KV", "OS", "Ubuntu 24.04 · 122 Docker containers"),
@@ -122,7 +125,12 @@ def render_svg(stats: dict, mode: str) -> str:
         if kind == "BLANK":
             y += 12.0
             continue
-        if kind == "HEADER":
+        if kind == "QUOTE":
+            info_lines.append(
+                f'  <text x="{x0}" y="{y:.1f}" class="quote" fill="{key_fg}" xml:space="preserve">{html.escape(row[1])}</text>'
+            )
+            y += 17.5
+        elif kind == "HEADER":
             info_lines.append(
                 f'  <text x="{x0}" y="{y:.1f}" class="mono bold" fill="{head_fg}">{html.escape(row[1])}<tspan fill="{acc_fg}" class="cursor"> ▊</tspan></text>'
             )
@@ -144,15 +152,16 @@ def render_svg(stats: dict, mode: str) -> str:
             )
             y += 20.0
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 524" width="100%" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 568" width="100%" fill="none">
   <style>
-    .art {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 9.6px; font-weight: 700; }}
+    .art {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 10.2px; font-weight: 700; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; }}
     .bold {{ font-weight: 700; }}
+    .quote {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12.5px; font-style: italic; opacity: 0.92; }}
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
     .cursor {{ animation: blink 1.1s steps(1) infinite; }}
   </style>
-  <rect width="1010" height="524" rx="12" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <rect width="1010" height="568" rx="12" fill="{bg}" stroke="{border}" stroke-width="1"/>
 {chr(10).join(ascii_lines)}
 {chr(10).join(info_lines)}
 </svg>
