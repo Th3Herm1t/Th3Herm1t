@@ -115,12 +115,12 @@
   <text x="446" y="392.2" class="mono" xml:space="preserve"><tspan fill="#15803d">Kaggle</tspan><tspan fill="#a5bab0"> ........................ </tspan><tspan fill="#161b18">abdelkarimbsalah (nyx-2-1)</tspan></text>
   <text x="446" y="411.4" class="mono" xml:space="preserve"><tspan fill="#15803d">Behance</tspan><tspan fill="#a5bab0"> ................................. </tspan><tspan fill="#161b18">abdelkarimbsalah</tspan></text>
   <text x="446" y="443.6" class="eyebrow" fill="#008f3d">TELEMETRY</text>  <line x1="535.8" y1="440.1" x2="978" y2="440.1" stroke="#d2e2d9" stroke-width="1"/>
-  <text x="446" y="463.6" class="mono" xml:space="preserve"><tspan fill="#15803d">Repos</tspan><tspan fill="#a5bab0"> ..................................... </tspan><tspan fill="#161b18">88 (20 public)</tspan></text>
-  <text x="446" y="482.8" class="mono" xml:space="preserve"><tspan fill="#15803d">Contributions</tspan><tspan fill="#a5bab0"> ....................... </tspan><tspan fill="#161b18">702 (last 12 months)</tspan></text>
+  <text x="446" y="463.6" class="mono" xml:space="preserve"><tspan fill="#15803d">Repos</tspan><tspan fill="#a5bab0"> ..................................... </tspan><tspan fill="#161b18">88 (22 public)</tspan></text>
+  <text x="446" y="482.8" class="mono" xml:space="preserve"><tspan fill="#15803d">Contributions</tspan><tspan fill="#a5bab0"> ....................... </tspan><tspan fill="#161b18">707 (last 12 months)</tspan></text>
   <text x="446" y="502.0" class="mono" xml:space="preserve"><tspan fill="#15803d">Commits</tspan><tspan fill="#a5bab0"> ........................... </tspan><tspan fill="#161b18">695 (public + private)</tspan></text>
   <text x="446" y="521.2" class="mono" xml:space="preserve"><tspan fill="#15803d">Public Work</tspan><tspan fill="#a5bab0"> ...................... </tspan><tspan fill="#161b18">NeoNyx · Nyx · Dionysus</tspan></text>
 
   <line x1="28" y1="544" x2="996" y2="544" stroke="#d2e2d9" stroke-width="1" opacity="0.75"/>
   <text x="32" y="563" class="micro" fill="#5d7367">36.8°N 10.2°E · UTC+1 · WHITE TREE OF GONDOR</text>
-  <text x="992" y="563" class="micro" fill="#5d7367" text-anchor="end">AUTO-SYNCED · 2026-12-24 UTC</text>
+  <text x="992" y="563" class="micro" fill="#5d7367" text-anchor="end">AUTO-SYNCED · 2026-12-25 UTC</text>
 </svg>
